@@ -1,4 +1,7 @@
 Welcome to the Vortex wiki!
+
+![QQ截图20220613232758](QQ截图20220613232758.jpg)
+
 ## Vortex
 
 template:
