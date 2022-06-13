@@ -21,16 +21,23 @@ Welcome to the Vortex wiki!
 
 ## MAIN(VOID)
 
-### BEHAVIOUR
+> BEHAVIOUR
+
 **Initialize log**
+
 **create application**
+
 **application loop**
+
 **delete application**
+
 ## Log
 
 
-### BEHAVIOUR
+> BEHAVIOUR
+
 **Init**
+
 initialize loggers
 
 settings:
@@ -39,7 +46,8 @@ settings:
 - logger's level: output all
 - output location: stdout or file
 
-### MEMBER
+> MEMBER
+
 **Core Logger(STATIC)**
 
 used in vortex
@@ -51,18 +59,22 @@ used in sandbox
 ## Application
 
 
-### BEHAVIOUR
+> BEHAVIOUR
+
 **initialize app**
+
 - create window
 - initialize backend render(not render component)
 - push imgui layer
 
 **push layers**
+
 push layer to Layer part in Layer Stack (below Overlay part)
 
 or push layer to Overlay part in Layer Stack (above Layer part)
 
 **OnEvent**
+
 ![image-20220613225338892](https://github.com/olleh-dlrow/Vortex/blob/master/README/image-20220613225338892.png)
 
 CORE part to event handling
@@ -89,9 +101,11 @@ main functions:
 - handle window events
 
 ****execute main loop****
+
 run your code
 
-### MEMBER
+> MEMBER
+
 **Window**
 
 glfw window
@@ -116,27 +130,36 @@ responsible for GUI rendering
 ## SandboxApp: Application
 
 
-### BEHAVIOUR
+> BEHAVIOUR
+
 **add user's layer**
+
 **create application**
+
 ## Window
 
 
 virtual base class
 
-### BEHAVIOUR
+> BEHAVIOUR
+
 **set title, width, height**
+
 **set sync**
+
 vsync
 
 **create main window**
+
 create glfw window
 
 ## WindowsWindow: Window
 
 
-### BEHAVIOUR
+> BEHAVIOUR
+
 **init window's properties**
+
 - response to window resize
 - response to window close
 - response to key press, release, repeat
@@ -146,7 +169,9 @@ create glfw window
 - response to mouse move
 
 **update window to flush graphics context**
-### MEMBER
+
+> MEMBER
+
 **GLFW Window**
 
 **Graphics Context**
@@ -166,25 +191,34 @@ glfw
 
 context of renderer
 
-### BEHAVIOUR
+> BEHAVIOUR
+
 **create graphics context**
+
 **initialize context**
+
 **swap buffers**
+
 ## OpenGLContext: GraphicsContext
 
 
 context of opengl
 
-### BEHAVIOUR
+> BEHAVIOUR
+
 **initialize glfw context to OpenGLWindow**
+
 **check opengl version**
+
 **glfw swap buffers**
+
 ## Event
 
 
 the base of all kinds of events
 
-### MEMBER
+> MEMBER
+
 **Handled**
 
 if this event has been handled
@@ -238,18 +272,25 @@ mouse event:
 ## EventDispatcher
 
 
-### BEHAVIOUR
+> BEHAVIOUR
+
 **dispatch current event to some handle**
+
 **BROADCAST event to different classes**
+
 ## Input
 
 
 get input response like key, mouse etc.
 
-### BEHAVIOUR
+> BEHAVIOUR
+
 **get mouse position**
+
 **check key pressed**
+
 **check mouse button clicked**
+
 ## WindowsInput: Input
 
 
@@ -258,18 +299,27 @@ package glfw input event
 ## Layer
 
 
-### BEHAVIOUR
+> BEHAVIOUR
+
 **handle attach**
+
 **handle detach**
+
 **handle update**
+
 **render gui**
+
 **handle event**
+
 ## ImGuiLayer: Layer
 
 
-### BEHAVIOUR
+> BEHAVIOUR
+
 **initialize imgui context**
+
 **config imgui**
+
 ## LayerStack
 
 
@@ -278,9 +328,12 @@ store layers
 LayerStack has two parts: Overlay on the top and Layer underneath it,
 all of the layers in Overlay part are higher than layers in Layer part
 
-### BEHAVIOUR
+> BEHAVIOUR
+
 **push/pop layer**
+
 **push/pop overlay**
+
 ## Timestep
 
 
@@ -291,7 +344,8 @@ calculate time
 
 the element of buffer
 
-### MEMBER
+> MEMBER
+
 **name**
 
 **type of this element**
@@ -309,7 +363,8 @@ define the layout of buffer with the information of buffer elements,
 
 calculate every element's offset in one buffer unit and stride
 
-### MEMBER
+> MEMBER
+
 **buffer elements**
 
 **stride**
@@ -319,23 +374,31 @@ calculate every element's offset in one buffer unit and stride
 
 the buffer of vertices, which may include coordinates, colors, normals, etc.
 
-### BEHAVIOUR
+> BEHAVIOUR
+
 **create vertex buffer**
+
 create and set buffer data
 
 **set data to buffer**
+
 if setted dynamic_draw, you can set data after create buffer
 
 **bind this vertex buffer to activate it**
+
 **unbind this vertex buffer**
+
 **get/set layout of vertices**
+
 **OpenGLVertexBuffer: VertexBuffer**
+
 
 ![img](https://github.com/olleh-dlrow/Vortex/blob/master/README/vertex_attribute_pointer.png)
 
 implementation  to vertexbuffer with opengl
 
-### MEMBER
+> MEMBER
+
 **id**
 
 **layout**
@@ -345,20 +408,27 @@ implementation  to vertexbuffer with opengl
 
 explain vertex coordinates as triangles
 
-### BEHAVIOUR
+> BEHAVIOUR
+
 **create index buffer**
+
 **set data to buffer**
+
 if setted dynamic_draw, you can set data after create buffer
 
 **bind this index buffer to activate it**
+
 **unbind this index buffer**
+
 **get count of indices**
+
 ## OpenGLIndexBuffer: IndexBuffer
 
 
 implementation  to indexbuffer with opengl
 
-### MEMBER
+> MEMBER
+
 **id**
 
 **count of indices**
@@ -368,18 +438,25 @@ implementation  to indexbuffer with opengl
 
 record attributes of vertex
 
-### BEHAVIOUR
+> BEHAVIOUR
+
 **create vertex array**
+
 **bind this vertex array to activate it**
+
 **unbind this vertex array**
+
 **add vertex buffer**
+
 **set index buffer**
+
 ## OpenGLVertexArray: VertexArray
 
 
 ![img](https://github.com/olleh-dlrow/Vortex/blob/master/README/vertex_array_objects.png)
 
-### MEMBER
+> MEMBER
+
 **id**
 
 **vertex buffer index**
@@ -398,50 +475,74 @@ implementation  of add vertex buffer:
 ## Texture
 
 
-### BEHAVIOUR
+> BEHAVIOUR
+
 **get width, height**
+
 **set data**
+
 **bind this texture to activate it**
+
 **check equal to other texture**
+
 ## Texture2D: Texture
 
 
 2d of texture
 
-### BEHAVIOUR
+> BEHAVIOUR
+
 **create texture**
+
 ## OpenGLTexture2D: Texture2D
 
 
-### BEHAVIOUR
+> BEHAVIOUR
+
 **create texture**
+
 **load texture in file**
+
 **bind this texture to activate it**
+
 **set storage format**
+
 **set blend mode**
+
 **set filter mode**
+
 **set minmap**
+
 ## Shader
 
 
 shade objects with some methods
 
-### BEHAVIOUR
+> BEHAVIOUR
+
 **create using glsl**
+
 **bind**
+
 **unbind**
+
 **set global value in glsl**
+
 ## OpenGLShader: Shader
 
 
 implementation of shader
 
-### BEHAVIOUR
+> BEHAVIOUR
+
 **compile vertex shader and fragment shader**
+
 **pre process the source code of openGL shader**
+
 source can include multiple shader types with flag "#type xxx" in start
 
-### MEMBER
+> MEMBER
+
 **id**
 
 **name**
@@ -451,21 +552,31 @@ source can include multiple shader types with flag "#type xxx" in start
 
 store, add, load shaders
 
-### BEHAVIOUR
+> BEHAVIOUR
+
 **add shader**
+
 **load shader with file**
+
 **check if some shader exists**
+
 ## RendererAPI
 
 
 application interface gived by certain renderer, this determines which type of instance you will get through Create function in renderer
 
-### BEHAVIOUR
+> BEHAVIOUR
+
 **init renderer**
+
 **set viewport**
+
 **set clear color**
+
 **clear screen**
+
 **draw indexed objects**
+
 ## OpenGLRendererAPI: RendererAPI
 
 
@@ -476,12 +587,18 @@ implementation of RendererAPI
 
 render image to screen
 
-### BEHAVIOUR
+> BEHAVIOUR
+
 **init**
+
 **shutdown**
+
 **begin a scene with a camera**
+
 **submit vertices and shaders to render**
+
 **get renderer api**
+
 ## BatchUnit
 
 
@@ -500,8 +617,10 @@ but, if the primitives have different transforms, multiple submits may cost more
 
 batch is a class with template, the element Batch Unit constitutes of different kinds of vertices with different structure
 
-### BEHAVIOUR
+> BEHAVIOUR
+
 **manage vertex buffer**
+
 - define the size of vertex buffer
 - store current state of the buffer, such as:
   - size of free space
@@ -515,16 +634,20 @@ batch is a class with template, the element Batch Unit constitutes of different 
 
 the inner camera used mainly for editing, studying papers, or testing
 
-### BEHAVIOUR
+> BEHAVIOUR
+
 **change projection mode**
+
 support orthographic and projection mode
 
 **operate with basic movement**
+
 - move in four direction
 - zoom in and out
 - rotate in projection mode
 
 **calculate view, projection matrix**
+
 recalculate matrix after every movement operation
 
 ## ViewportWindow
@@ -532,17 +655,21 @@ recalculate matrix after every movement operation
 
 the imgui window showing viewport content
 
-### BEHAVIOUR
+> BEHAVIOUR
+
 **screen coordinate conversion**
+
 change screen coordinate to:
 
 - normalized coordinate
 - world coordinate
 
 **get screen infomation**
+
 get screen size, corner coordinates in different coordinate systems
 
 **render config GUI**
+
 output config information in imgui
 
 ## Scene
@@ -550,10 +677,14 @@ output config information in imgui
 
 scene managing entities
 
-### BEHAVIOUR
+> BEHAVIOUR
+
 **add entity**
+
 **find entity with name**
+
 **update**
+
 update in certain window
 
 ## Entity
@@ -561,17 +692,23 @@ update in certain window
 
 entity managing components
 
-### BEHAVIOUR
+> BEHAVIOUR
+
 **add component**
+
 **get component with type**
+
 use RTTI attribute to get the information of class
 
 **update**
+
 update in scene
 
 ## Component
 
 
-### BEHAVIOUR
+> BEHAVIOUR
+
 **update**
+
 update in entity
