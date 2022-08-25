@@ -18,6 +18,7 @@ Welcome to the Vortex wiki!
 
 # Vortex
 <!--https://github.com/olleh-dlrow/Vortex/blob/master/-->
+![](https://github.com/olleh-dlrow/Vortex/blob/master/README/QQ%E5%9B%BE%E7%89%8720220825174912.png)
 
 ## MAIN(VOID)
 
